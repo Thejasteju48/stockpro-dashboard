@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Broker Dashboard - Real-time Trading</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="loginScreen" class="screen active">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="logo-container">
+          <div class="logo">📈</div>
+          <h1 class="brand-title">StockPro</h1>
+          <p class="brand-subtitle">Real-time Trading Dashboard</p>
+        </div>
+        
+        <form id="loginForm" class="login-form">
+          <div class="input-group">
+            <label for="email">Email Address</label>
+            <input 
+              type="email" 
+              id="email" 
+              placeholder="trader@example.com" 
+              required
+              autocomplete="email"
+            >
+          </div>
+          
+          <button type="submit" class="btn-primary">
+            <span>Access Dashboard</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </form>
+        
+        <div class="features">
+          <div class="feature">
+            <span class="feature-icon">⚡</span>
+            <span>Real-time Updates</span>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">🔒</span>
+            <span>Secure Trading</span>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">📊</span>
+            <span>Live Analytics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Screen -->
+  <div id="dashboardScreen" class="screen">
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div class="header-left">
+        <div class="logo-small">📈</div>
+        <h1>StockPro Dashboard</h1>
+      </div>
+      
+      <div class="header-right">
+        <div class="user-info">
+          <span class="status-dot"></span>
+          <span id="userEmail" class="user-email"></span>
+        </div>
+        <button id="logoutBtn" class="btn-logout">Logout</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <!-- Market Overview -->
+      <section class="market-overview">
+        <h2 class="section-title">Market Overview</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Subscribed Stocks</div>
+            <div class="stat-value" id="subscribedCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Market Cap</div>
+            <div class="stat-value">$2.4T</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Market Status</div>
+            <div class="stat-value status-live">
+              <span class="pulse-dot"></span>
+              LIVE
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Available Stocks -->
+      <section class="stocks-section">
+        <h2 class="section-title">Available Stocks</h2>
+        <div id="availableStocks" class="stocks-grid"></div>
+      </section>
+
+      <!-- Subscribed Stocks -->
+      <section class="subscribed-section">
+        <h2 class="section-title">
+          <span>My Portfolio</span>
+          <span class="update-indicator" id="updateIndicator">
+            <span class="update-dot"></span>
+            Live Updates
+          </span>
+        </h2>
+        <div id="subscribedStocks" class="portfolio-grid">
+          <div class="empty-state">
+            <div class="empty-icon">📊</div>
+            <h3>No stocks in your portfolio</h3>
+            <p>Subscribe to stocks above to start tracking prices in real-time</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Notification Container -->
+  <div id="notifications" class="notifications-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
